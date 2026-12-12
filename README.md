@@ -6,8 +6,8 @@ Python 계산기와 AI/SW 서비스 기획에서 무엇을 배웠는지 소개�
 
 ## 프로젝트 주소
 
-- **소스 코드** — [goodday-min/Basic_1_1](https://github.com/goodday-min/Basic_1_1)
-- **GitHub Pages 주소** — [포트폴리오 열기](https://goodday-min.github.io/Basic_1_1/) (접속 여부는 저장소의 **Settings → Pages → Visit site**에서 확인)
+- **소스 코드** — https://github.com/goodday-min/Basic_1_1
+- **GitHub Pages 주소** (배포) — https://goodday-min.github.io/Basic_1_1/
 
 ## 프로젝트 목적
 
