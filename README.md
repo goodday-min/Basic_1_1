@@ -1,6 +1,27 @@
 # 코드노트 — AI/SW 학습 포트폴리오
 
+**과제명**　나를 소개하는 웹페이지 처음부터 만들기
+
 Python 계산기와 AI/SW 서비스 기획에서 무엇을 배웠는지 소개하는 반응형 포트폴리오입니다. 순수 HTML, CSS, JavaScript와 GitHub REST API를 사용합니다.
+
+## 프로젝트 주소
+
+- **소스 코드** — [goodday-min/Basic_1_1](https://github.com/goodday-min/Basic_1_1)
+- **GitHub Pages 주소** — [포트폴리오 열기](https://goodday-min.github.io/Basic_1_1/) (접속 여부는 저장소의 **Settings → Pages → Visit site**에서 확인)
+
+## 프로젝트 목적
+
+순수 HTML·CSS·JavaScript로 반응형 포트폴리오를 만들며, **이벤트 → 상태 변경 → DOM 업데이트**가 한 기능 안에서 어떻게 연결되는지 이해합니다. 햄버거 메뉴는 사용자 클릭으로, Projects는 GitHub 응답으로 화면이 달라지는 예입니다. 이 흐름을 직접 구현해 React의 상태 기반 렌더링을 배우기 위한 기초를 쌓습니다.
+
+## 사용 기술
+
+| 기술 | 사용한 곳 |
+| --- | --- |
+| HTML5 | 시맨틱 태그로 포트폴리오 구조 작성 |
+| CSS3 | Flexbox, Grid, 미디어 쿼리, 다크 모드 |
+| 순수 JavaScript | 이벤트 처리, DOM 조작, 테마 저장, 폼 검증 |
+| GitHub REST API | `fetch`와 `async/await`로 공개 저장소 조회 |
+| GitHub Pages | 정적 웹사이트 배포 |
 
 ## 실행하기
 
@@ -9,7 +30,26 @@ Python 계산기와 AI/SW 서비스 기획에서 무엇을 배웠는지 소개�
 3. `index.html`을 우클릭하고 **Open with Live Server**를 선택합니다.
 4. Projects에는 `goodday-min`의 공개 저장소를 표시합니다. 계정을 바꾸려면 `index.html`의 `data-github-user` 값을 수정합니다.
 
-## 파일 구성
+## 프로젝트 폴더 구조
+
+```text
+portfolio/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── images/
+│   ├── profile.png
+│   ├── menu-state-flow.png
+│   ├── github-async-flow.png
+│   └── menu-dom-update.png
+├── .vscode/
+│   └── extensions.json
+└── README.md
+```
+
+`images/`에는 사이트에서 쓰는 프로필 이미지와 README에 쓰는 학습 그림 3장이 들어갑니다.
 
 | 경로 | 역할 |
 | --- | --- |
@@ -18,6 +58,32 @@ Python 계산기와 AI/SW 서비스 기획에서 무엇을 배웠는지 소개�
 | `js/main.js` | 메뉴, 스크롤, 테마 저장, 저장소 요청·렌더링, 폼 검증 |
 | `images/profile.png` | 픽셀 스타일 프로필 이미지 |
 | `.vscode/extensions.json` | Live Server 추천 설정 |
+
+## 핵심 개념 4가지
+
+### 1. 상태와 상태 변경
+
+**상태**는 지금 화면에 무엇을 보여 줄지 결정하는 현재 정보입니다. 햄버거 메뉴에서는 **열림 또는 닫힘**이 상태입니다. 학습 그림에서는 이를 `isMenuOpen = true` 또는 `false`로 표현합니다. 실제 코드에서는 `#navigation`에 `active` 클래스가 있는지로 열림 상태를 표현합니다.
+
+![햄버거 버튼 클릭부터 상태 변경과 화면 갱신까지](./images/menu-state-flow.png)
+
+### 2. 이벤트 처리
+
+이벤트는 클릭처럼 브라우저가 감지하는 일입니다. JavaScript는 `querySelector("#menu")`로 버튼을 찾고, `addEventListener("click", ...)`로 클릭 시 실행할 함수를 등록합니다. 클릭이 발생하면 함수가 `active` 클래스를 붙이거나 떼고, 버튼의 `aria-expanded` 값도 메뉴 상태에 맞춥니다.
+
+### 3. 비동기 처리
+
+Projects는 페이지가 열리면 GitHub에 공개 저장소 목록을 요청하고 **로딩 중**을 표시합니다. `await fetch(...)`는 요청 함수의 다음 작업을 응답이 올 때까지 미룹니다. 그동안 브라우저는 메뉴 클릭이나 스크롤에 반응합니다. 요청 결과에 따라 Projects 화면은 **프로젝트 카드**, **빈 목록 안내**, **오류 안내와 다시 시도 버튼** 중 하나로 바뀝니다. 따라서 사용자가 버튼을 누르지 않아도 첫 요청이 끝나면 화면이 달라집니다.
+
+![GitHub 응답을 기다리는 동안에도 햄버거 메뉴를 열 수 있는 비동기 처리 흐름](./images/github-async-flow.png)
+
+### 4. DOM 업데이트
+
+DOM은 브라우저가 HTML을 읽어서 만든 페이지 구조입니다. JavaScript는 `querySelector("#navigation")`으로 메뉴 요소를 찾고 `classList.toggle("active")`로 그 요소의 클래스를 바꿉니다. **클래스를 바꾸는 것이 DOM 업데이트**이고, 모바일에서 **메뉴가 나타나거나 숨겨지는 것은 브라우저가 CSS를 적용한 결과**입니다.
+
+![상태에 따라 메뉴 요소의 클래스와 화면이 바뀌는 과정](./images/menu-dom-update.png)
+
+그림의 `is-open`은 흐름을 설명하기 위한 클래스 이름입니다. 프로젝트에서 같은 역할을 하는 클래스는 `active`입니다.
 
 ## 버튼을 누르면 브라우저 안에서 무슨 일이 일어날까?
 
